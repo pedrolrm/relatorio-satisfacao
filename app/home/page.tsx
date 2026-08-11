@@ -1,13 +1,12 @@
 import { pesquisaMock } from "@/mocks/pesquisa.mock";
-import PdfCoverPage from "@/components/pdfCover";
-import PdfContentPage from "@/components/pdfContentPage";
-import { secoes } from "@/mocks/pesquisa.mock";
+import { PdfCoverPage } from "@/components/pdfCover";
+import { PdfContentPage } from "@/components/pdfContentPage";
 
 
 export default function Home() {
-    const {titulo, mes, logoSrc, iconeSrc, imagemFundoSrc, secaoNumero, secaoTitulo, secaoTexto, secaoLegenda} = pesquisaMock
-    return (
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px", padding: "20px", background: "#555" }}>
+    const { titulo, mes, logoSrc, iconeSrc, imagemFundoSrc, secoes } = pesquisaMock;
+  return (
+    <main className="pdf-preview">
       {/* página de capa */}
       <PdfCoverPage
         titulo={titulo}
@@ -34,6 +33,6 @@ export default function Home() {
           secao={secao}
         />
       ))}
-    </div>
+    </main>
     )
 }

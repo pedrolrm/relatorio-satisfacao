@@ -3,6 +3,7 @@
 import { PdfHeader } from "./pdfHeader"
 import { PdfFooter } from "./pdfFooter"
 import { PdfSection } from "./pdfSection"
+import type { SecaoPesquisa } from "@/mocks/pesquisa.mock"
 
 type Props = {
   titulo: string
@@ -10,12 +11,7 @@ type Props = {
   logoSrc: string
   iconeSrc: string
   pagina: number
-  secao: {
-    numero: string
-    titulo: string
-    intro: string
-    perguntas: { label: string; analise: string }[]
-  }
+  secao: SecaoPesquisa
 }
 
 export function PdfContentPage({ titulo, mes, logoSrc, iconeSrc, pagina, secao }: Props) {
