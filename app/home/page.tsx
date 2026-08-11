@@ -1,38 +1,37 @@
-import { pesquisaMock } from "@/mocks/pesquisa.mock";
-import { PdfCoverPage } from "@/components/pdfCover";
 import { PdfContentPage } from "@/components/pdfContentPage";
-
+import { PdfCoverPage } from "@/components/pdfCover";
+import { pesquisaMock } from "@/mocks/pesquisa.mock";
 
 export default function Home() {
-    const { titulo, mes, logoSrc, iconeSrc, imagemFundoSrc, secoes } = pesquisaMock;
+  const { titulo, mes, logoSrc, iconeSrc, imagemFundoSrc, secoes } = pesquisaMock;
+  const primeiraSecao = secoes[0];
+
   return (
-    <main className="pdf-preview">
-      {/* página de capa */}
+    <main className="flex min-h-screen items-start gap-6 overflow-x-auto bg-[#555] p-6 max-[850px]:p-4">
       <PdfCoverPage
         titulo={titulo}
         mes={mes}
         logoSrc={logoSrc}
         iconeSrc={iconeSrc}
         imagemFundoSrc={imagemFundoSrc}
-        secaoNumero={secoes[0].numero}
-        secaoTitulo={secoes[0].titulo}
-        secaoTexto={secoes[0].intro}
-        secaoLegenda={secoes[0].legenda}
+        secaoNumero={primeiraSecao.numero}
+        secaoTitulo={primeiraSecao.titulo}
+        secaoTexto={primeiraSecao.intro}
+        secaoLegenda={primeiraSecao.legenda}
         pagina={1}
       />
 
-      {/* páginas de conteúdo */}
-      {secoes.slice(1).map((secao, i) => (
+      {secoes.slice(1).map((secao, indice) => (
         <PdfContentPage
-          key={i}
+          key={secao.numero}
           titulo={titulo}
           mes={mes}
           logoSrc={logoSrc}
           iconeSrc={iconeSrc}
-          pagina={i + 2}
+          pagina={indice + 2}
           secao={secao}
         />
       ))}
     </main>
-    )
+  );
 }
