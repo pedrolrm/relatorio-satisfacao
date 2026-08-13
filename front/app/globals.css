@@ -16,3 +16,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-league-spartan), Arial, Helvetica, sans-serif;
 }
+
+* {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}

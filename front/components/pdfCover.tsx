@@ -1,5 +1,7 @@
 // Pagina 1 (capa com foto)
 import { PdfFooter } from "./pdfFooter";
+import { PdfQuestion } from "./pdfSection";
+import type { Pergunta } from "@/mocks/pesquisa.mock";
 
 type Props = {
   titulo: string;
@@ -12,6 +14,7 @@ type Props = {
   secaoTexto: string;
   secaoLegenda: string;
   pagina: number;
+  pergunta?: Pergunta;
 };
 
 export function PdfCoverPage({
@@ -25,9 +28,10 @@ export function PdfCoverPage({
   secaoTexto,
   secaoLegenda,
   pagina,
+  pergunta,
 }: Props) {
   return (
-    <div className="relative min-h-[1123px] w-[794px] shrink-0 bg-white text-[#061a35] shadow-[0_2px_14px_rgb(0_0_0_/_24%)] max-[850px]:w-full max-[850px]:min-w-[680px]">
+    <div data-pdf-page className="relative h-[1123px] w-[794px] shrink-0 overflow-hidden bg-white text-[#061a35] shadow-[0_2px_14px_rgb(0_0_0_/_24%)] max-[850px]:w-full max-[850px]:min-w-[680px]">
       <div className="absolute top-0 left-0 z-20 flex h-[115px] w-full items-start justify-between bg-gradient-to-b from-[rgb(2_18_40_/_72%)] to-transparent px-[30px] py-6">
         <span className="text-[21.71px] leading-none font-medium text-white">
           Análise Geral
@@ -54,6 +58,7 @@ export function PdfCoverPage({
         <small className="mx-auto mt-[18px] block max-w-[610px] text-center text-[16px] leading-none font-medium text-[#111]">
           {secaoLegenda}
         </small>
+        {pergunta && <PdfQuestion pergunta={pergunta} />}
       </div>
 
       <PdfFooter pagina={pagina} iconeSrc={iconeSrc} capa />

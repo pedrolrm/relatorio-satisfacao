@@ -44,6 +44,19 @@ export const secoes: SecaoPesquisa[] = [
         analise: "Lorem ipsum dolor sit amet, consectetur adipiscing elit...",
         escala: { minimo: 1, maximo: 10 },
       },
+      {
+        tipo: "escala",
+        label: "Quais fatores mais contribuem para sua satisfação?",
+        analise: "Lorem ipsum dolor sit amet, consectetur adipiscing elit...",
+        escala: { minimo: 1, maximo: 10 },
+      },
+      {
+        tipo: "escala",
+        label: "O que poderia ser melhorado para aumentar sua satisfação?",
+        analise: "Lorem ipsum dolor sit amet, consectetur adipiscing elit...",
+        escala: { minimo: 1, maximo: 10 },
+      },
+
     ],
   },
   {
@@ -64,6 +77,13 @@ export const secoes: SecaoPesquisa[] = [
         analise: "Lorem ipsum dolor sit amet...",
         escala: { minimo: 1, maximo: 10 },
       },
+            {
+        tipo: "escala",
+        label: "O que poderia ser melhorado para aumentar sua satisfação?",
+        analise: "Lorem ipsum dolor sit amet, consectetur adipiscing elit...",
+        escala: { minimo: 1, maximo: 10 },
+      },
+      
     ],
   },
   {
