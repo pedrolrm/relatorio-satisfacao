@@ -15,6 +15,7 @@ type Props = {
   secaoLegenda: string;
   pagina: number;
   pergunta?: Pergunta;
+  rawData?: any[];
 };
 
 export function PdfCoverPage({
@@ -29,6 +30,7 @@ export function PdfCoverPage({
   secaoLegenda,
   pagina,
   pergunta,
+  rawData,
 }: Props) {
   return (
     <div data-pdf-page className="relative h-[1123px] w-[794px] shrink-0 overflow-hidden bg-white text-[#061a35] shadow-[0_2px_14px_rgb(0_0_0_/_24%)] max-[850px]:w-full max-[850px]:min-w-[680px]">
@@ -58,7 +60,7 @@ export function PdfCoverPage({
         <small className="mx-auto mt-[18px] block max-w-[610px] text-center text-[16px] leading-none font-medium text-[#111]">
           {secaoLegenda}
         </small>
-        {pergunta && <PdfQuestion pergunta={pergunta} />}
+        {pergunta && <PdfQuestion pergunta={pergunta} rawData={rawData} />}
       </div>
 
       <PdfFooter pagina={pagina} iconeSrc={iconeSrc} capa />
