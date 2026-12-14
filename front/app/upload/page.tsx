@@ -18,6 +18,7 @@ export default function UploadPage() {
   const [selectedNucleo, setSelectedNucleo] = useState("Todos");
   const [mes, setMes] = useState("");
   const [ano, setAno] = useState("");
+  const [headerImage, setHeaderImage] = useState<string>("");
   const [prompt, setPrompt] = useState("");
   const [aiResponse, setAiResponse] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
@@ -51,6 +52,21 @@ export default function UploadPage() {
       };
       reader.readAsArrayBuffer(selectedFile);
     }
+  };
+
+  const handleHeaderImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedImage = e.target.files?.[0];
+    if (!selectedImage) {
+      setHeaderImage("");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      if (typeof event.target?.result === "string") {
+        setHeaderImage(event.target.result);
+      }
+    };
+    reader.readAsDataURL(selectedImage);
   };
 
   const generatePromptAndProcess = async () => {
@@ -135,6 +151,11 @@ ${dataStr}
       localStorage.setItem("report_nucleo", selectedNucleo);
       localStorage.setItem("report_mes", mes.trim());
       localStorage.setItem("report_ano", ano.trim());
+      if (headerImage) {
+        localStorage.setItem("report_header_image", headerImage);
+      } else {
+        localStorage.removeItem("report_header_image");
+      }
       
     } catch (e: any) {
       alert("Erro: " + e.message);
@@ -164,6 +185,11 @@ ${dataStr}
       localStorage.setItem("report_nucleo", selectedNucleo);
       localStorage.setItem("report_mes", mes.trim());
       localStorage.setItem("report_ano", ano.trim());
+      if (headerImage) {
+        localStorage.setItem("report_header_image", headerImage);
+      } else {
+        localStorage.removeItem("report_header_image");
+      }
       router.push("/home");
     } catch (e) {
       alert("A resposta não é um JSON válido. Isso geralmente acontece se a IA colocou aspas duplas não escapadas no meio do texto. Tente trocar as aspas duplas internas por aspas simples no texto acima e tente novamente.");
@@ -230,6 +256,21 @@ ${dataStr}
                   placeholder="Ex: 2026"
                   className="block w-full p-2 border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-[#17375e]"
                 />
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Imagem do Header da Capa (opcional)
+                </label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleHeaderImageChange}
+                  className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-[#e0eaf5] file:text-[#17375e] hover:file:bg-[#c0d6df]"
+                />
+                <p className="mt-1 text-xs text-gray-500">
+                  Se nenhuma imagem for selecionada, será usada a imagem padrão.
+                </p>
               </div>
             </div>
 

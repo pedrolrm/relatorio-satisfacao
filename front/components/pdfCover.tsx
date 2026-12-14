@@ -50,8 +50,8 @@ export function PdfCoverPage({
         <p className="mt-[7px] mb-0 text-[16px] leading-none font-medium">{mes}</p>
       </div>
 
-      <div className="px-[42px] pt-12 pb-[90px]">
-        <h2 className="mb-5 text-[37.71px] leading-none font-medium text-[#061c38]">
+      <div className="px-[42px] pt-[34px] pb-[90px]">
+        <h2 className="mb-4 text-[34px] leading-none font-medium text-[#061c38]">
           {secaoNumero} | {secaoTitulo}
         </h2>
         <p className="mx-auto my-0 block max-w-[610px] text-[16px] leading-none font-medium text-[#111]">

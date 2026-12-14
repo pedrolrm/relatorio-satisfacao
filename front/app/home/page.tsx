@@ -13,8 +13,8 @@ type PerguntaPaginada = Pergunta & {
 
 type CitacaoItem = { texto: string; autor: string };
 
-const ALTURA_MAX_PAGINA = 760;
-const ALTURA_MAX_PAGINA_COM_INTRO = 715;
+const ALTURA_MAX_PAGINA = 590;
+const ALTURA_MAX_PAGINA_COM_INTRO = 545;
 const GAP_ENTRE_PERGUNTAS = 24;
 
 function precisaGrafico(label: string) {
@@ -240,6 +240,7 @@ export default function Home() {
   const [nucleoRelatorio, setNucleoRelatorio] = useState("Todos");
   const [mesRelatorio, setMesRelatorio] = useState("");
   const [anoRelatorio, setAnoRelatorio] = useState("");
+  const [headerImageRelatorio, setHeaderImageRelatorio] = useState("");
   const [baixandoPdf, setBaixandoPdf] = useState(false);
   const [carregando, setCarregando] = useState(true);
 
@@ -249,10 +250,12 @@ export default function Home() {
     const savedNucleo = localStorage.getItem("report_nucleo");
     const savedMes = localStorage.getItem("report_mes");
     const savedAno = localStorage.getItem("report_ano");
+    const savedHeaderImage = localStorage.getItem("report_header_image");
 
     if (savedNucleo) setNucleoRelatorio(savedNucleo);
     if (savedMes) setMesRelatorio(savedMes);
     if (savedAno) setAnoRelatorio(savedAno);
+    if (savedHeaderImage) setHeaderImageRelatorio(savedHeaderImage);
     
     if (surveyData) {
       try {
@@ -356,6 +359,7 @@ export default function Home() {
         "report_nucleo",
         "report_mes",
         "report_ano",
+        "report_header_image",
       ]) {
         const valor = localStorage.getItem(chave);
         if (valor !== null) localStorageData[chave] = valor;
@@ -405,7 +409,7 @@ export default function Home() {
           {baixandoPdf ? "Gerando PDF..." : `Baixar PDF (${nomeArquivoPdf})`}
         </button>
       </div>
-      <PdfCoverPage titulo={titulo} mes={mesExibicao} logoSrc={logoSrc} iconeSrc={iconeSrc} imagemFundoSrc={imagemFundoSrc} secaoNumero={primeiraSecao.numero} secaoTitulo={primeiraSecao.titulo} secaoTexto={primeiraSecao.intro} secaoLegenda={primeiraSecao.legenda} pergunta={primeiraSecao.perguntas[0]} pagina={1} rawData={rawData} />
+      <PdfCoverPage titulo={titulo} mes={mesExibicao} logoSrc={logoSrc} iconeSrc={iconeSrc} imagemFundoSrc={headerImageRelatorio || imagemFundoSrc} secaoNumero={primeiraSecao.numero} secaoTitulo={primeiraSecao.titulo} secaoTexto={primeiraSecao.intro} secaoLegenda={primeiraSecao.legenda} pergunta={primeiraSecao.perguntas[0]} pagina={1} rawData={rawData} />
       {paginasDeConteudo.map(({ chave, ...secao }, indice) => (
         <PdfContentPage key={chave} titulo={titulo} mes={mesExibicao} logoSrc={logoSrc} iconeSrc={iconeSrc} pagina={indice + 2} secao={secao as SecaoPesquisa} rawData={rawData} />
       ))}
