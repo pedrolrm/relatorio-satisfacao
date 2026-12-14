@@ -3,7 +3,13 @@ import { PdfChart } from "./pdfChart";
 
 type SecaoProps = SecaoPesquisa & { rawData?: any[], showIntro?: boolean };
 
-export function PdfQuestion({ pergunta, rawData }: { pergunta: Pergunta & { graficoSrc?: string }, rawData?: any[] }) {
+export function PdfQuestion({
+  pergunta,
+  rawData,
+}: {
+  pergunta: Pergunta & { graficoSrc?: string; hideAnalise?: boolean; hideChart?: boolean };
+  rawData?: any[];
+}) {
   const needsChart = 
     pergunta.label.startsWith("De 1 a 10") || 
     ["Você sente que consegue equilibrar CJR, faculdade e vida pessoal?", 
@@ -29,9 +35,11 @@ export function PdfQuestion({ pergunta, rawData }: { pergunta: Pergunta & { graf
         <h3 className="mb-[8px] text-[17px] leading-snug font-semibold text-[#111]">
           Pergunta analisada: <span className="font-normal">{pergunta.label}</span>
         </h3>
-        <p className="m-0 text-[13.5px] leading-relaxed font-medium text-[#111]">{pergunta.analise}</p>
+        {!pergunta.hideAnalise && pergunta.analise && (
+          <p className="m-0 text-[13.5px] leading-relaxed font-medium text-[#111]">{pergunta.analise}</p>
+        )}
         {citacoesParaRenderizar.length > 0 && (
-          <div className={`grid gap-3 mt-2 ${citacoesParaRenderizar.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+          <div className={`grid gap-3 ${!pergunta.hideAnalise ? 'mt-2' : 'mt-1'} ${citacoesParaRenderizar.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
             {citacoesParaRenderizar.map((cit, idx) => (
               <blockquote key={idx} className="border-l-4 border-[#004b96] bg-[#f8fafc] p-3 rounded-r-md flex flex-col gap-1 justify-between">
                 <span className="text-[12px] italic text-[#333]">"{cit.texto}"</span>
@@ -54,7 +62,9 @@ export function PdfQuestion({ pergunta, rawData }: { pergunta: Pergunta & { graf
         Pergunta analisada: <span className="font-normal">{pergunta.label}</span>
       </h3>
       <div className="flex flex-col gap-[8px]">
-        <p className="m-0 text-[13.5px] leading-relaxed font-medium text-[#111]">{pergunta.analise}</p>
+        {!pergunta.hideAnalise && pergunta.analise && (
+          <p className="m-0 text-[13.5px] leading-relaxed font-medium text-[#111]">{pergunta.analise}</p>
+        )}
         {citacoesParaRenderizar.length > 0 && (
           <div className={`grid gap-3 mt-1 ${citacoesParaRenderizar.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
             {citacoesParaRenderizar.map((cit, idx) => (
@@ -69,7 +79,7 @@ export function PdfQuestion({ pergunta, rawData }: { pergunta: Pergunta & { graf
             ))}
           </div>
         )}
-        <PdfChart label={pergunta.label} data={rawData || []} />
+        {!pergunta.hideChart && <PdfChart label={pergunta.label} data={rawData || []} />}
       </div>
     </article>
   );

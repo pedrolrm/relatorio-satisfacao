@@ -5,7 +5,7 @@ import * as fs from 'fs'
 
 @Injectable()
 export class PdfService {
-  async gerar(): Promise<Buffer> {
+  async gerar(localStorageData?: Record<string, string>): Promise<Buffer> {
     const browser = await puppeteer.launch({
       headless: true,
       args: ['--no-sandbox', '--disable-setuid-sandbox']
@@ -14,6 +14,16 @@ export class PdfService {
     const page = await browser.newPage()
     
     await page.setViewport({ width: 1240, height: 1754 })
+
+    if (localStorageData && Object.keys(localStorageData).length > 0) {
+      await page.evaluateOnNewDocument((data: Record<string, string>) => {
+        for (const [key, value] of Object.entries(data)) {
+          if (typeof value === 'string') {
+            window.localStorage.setItem(key, value)
+          }
+        }
+      }, localStorageData)
+    }
 
     await page.goto('http://localhost:3000/home', {
       waitUntil: 'networkidle0'
@@ -43,7 +53,8 @@ export class PdfService {
         nextjs-portal,
         #nextjs-portal,
         [data-nextjs-dialog-overlay],
-        [data-nextjs-toast] {
+        [data-nextjs-toast],
+        [data-no-pdf] {
           display: none !important;
         }
 

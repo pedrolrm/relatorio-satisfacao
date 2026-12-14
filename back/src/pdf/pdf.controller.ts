@@ -1,5 +1,5 @@
 // src/pdf/pdf.controller.ts
-import { Controller, Get, Res } from '@nestjs/common'
+import { Body, Controller, Get, Post, Res } from '@nestjs/common'
 import type { Response } from 'express'
 import { PdfService } from './pdf.service'
 
@@ -14,6 +14,27 @@ export class PdfController {
     res.set({
       'Content-Type': 'application/pdf',
       'Content-Disposition': 'attachment; filename="relatorio.pdf"',
+    })
+
+    res.send(pdf)
+  }
+
+  @Post('gerar')
+  async gerarComDados(
+    @Body()
+    body: {
+      filename?: string
+      localStorageData?: Record<string, string>
+    },
+    @Res() res: Response,
+  ) {
+    const rawName = (body?.filename || 'relatorio.pdf').trim()
+    const safeName = (rawName.endsWith('.pdf') ? rawName : `${rawName}.pdf`).replace(/[^a-zA-Z0-9._-]/g, '_')
+    const pdf = await this.pdfService.gerar(body?.localStorageData)
+
+    res.set({
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="${safeName}"`,
     })
 
     res.send(pdf)
